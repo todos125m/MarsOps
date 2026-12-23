@@ -3,3 +3,5 @@
 *.md text eol=lf
 # Preserve raw scientific inputs and recorded outputs byte-for-byte.
 evidence/physics17/** -text
+
+evidence/integration18/** -text

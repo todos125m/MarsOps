@@ -1,0 +1,8 @@
+{
+ "policy": "PhysicsMPC active vs 0.17 active RobustMPC strict. No scheduled alerts. Plant unchanged.",
+ "cohorts": {"replay":[111000,111199],"fresh":[121000,121199],"holdout":[131000,131199]},
+ "days": [90,180,500],
+ "endpoints": "Costly vs M13 six-gap dominance with 1e-8 tolerance. Count, total and paired changes in unmet critical kWh.",
+ "ablation": "UncalibratedMPC with identical decision rules but no physics adjustments",
+ "planning": "20 h reserve, isolated alert threshold 0.95, 5 A equivalent, 50:50 site branches, dark weight 20% given failure. Experimental assumptions."
+}

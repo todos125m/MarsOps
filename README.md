@@ -1,4 +1,10 @@
-# MarsOps · M17 measurement checks
+# MarsOps 0.18.0 | Physics-informed reserve planning
+
+[Controller and reproduction](docs/m18.md) · [Paired report](evidence/integration18/report.md) · [Results by mission](evidence/integration18/cases.csv)
+
+The optional M18 controller reduced simulated critical shortfall by 98.75 kWh across 1,800 missions. On the 600 new missions, costly cases rose from 28 to 30. The advisory default remains unchanged.
+
+## M17 measurement checks
 
 MarsOps studies how a simulated six-person Mars habitat might allocate limited power during equipment failures. M17 asks a narrower question. How closely do individual models match archived measurements?
 
@@ -36,7 +42,7 @@ MAE is the mean absolute error. Lower values indicate closer agreement within a 
 
 ## Scope and credits
 
-The [Python package](marsops/) retains broader simulation and controller code for context. Earlier campaign histories, generated dashboards, Java integration artifacts and release bundles are outside this snapshot. Legacy entry points can depend on those files or additional libraries. The supported reproduction path above covers the M17 measurement checks.
+The [Python package](marsops/) retains broader simulation and controller code for context. Earlier campaign histories, generated dashboards, Java integration artifacts and release bundles are outside this snapshot. Legacy entry points can depend on those files or additional libraries. The supported reproduction path above covers the M17 measurement checks. The M18 campaign has its own reproduction instructions above.
 
 See [data sources and notices](DATA_SOURCES.md) for author credits, archive identifiers, licenses and processing notes. The [LG M50 dataset](https://doi.org/10.5281/zenodo.4032561) is shared under CC BY 4.0. The [MER opacity archive](https://doi.org/10.17189/1518992) and [Viking observations](https://pds-atmospheres.nmsu.edu/PDS/data/vl_1001/data/vl_tbin.lbl) are credited to their respective data providers.
 

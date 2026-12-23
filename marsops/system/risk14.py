@@ -5,6 +5,9 @@ from .forecast13 import Predictive
 
 class RiskAware(Predictive):
     """Use the frozen probability. Keep the reviewed M13 command as fallback."""
+    def _reserve_request(self, state, choice, score, extra):
+        return extra
+
     def decide(self, state, health):
         choice = super().decide(state, health)
         a = self.audit
@@ -41,6 +44,7 @@ class RiskAware(Predictive):
         gap = max(0., target-choice.forecast.next_soc)
         extra = min(gap/.95, max(0., current.farm_frac-.25)*state.farm,
                     min(1., score/.25)*state.critical)
+        extra = self._reserve_request(state, choice, score, extra)
         if extra <= 1e-8:
             a['risk_reason'] = 'sufficient'
             return choice

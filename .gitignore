@@ -46,3 +46,9 @@ Thumbs.db
 !/evidence/physics17/
 /evidence/physics17/weather/raw/rems.json
 /evidence/physics17/**/tests.txt
+
+!/evidence/m13/
+/evidence/m13/*
+!/evidence/m13/model.json
+!/evidence/integration18/
+/evidence/integration18/*.txt
