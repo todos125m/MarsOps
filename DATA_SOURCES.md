@@ -28,3 +28,7 @@ The PDS Geosciences Node describes PDS archive datasets as public domain. For th
 ## Optional simulation context
 
 The Python package includes client and integration code for [BioSim](https://github.com/scottbell/biosim/tree/9a45d55be7e6efedc2985729933e515f042dd625). The upstream checkout identifies GPL v3. Its source, JVM artifacts, local Java overlays and application dependencies are excluded. The measurement checks run independently of BioSim.
+
+## 3D mission console
+
+The viewer bundles [Three.js](https://threejs.org/) under its [MIT license](docs/console/THREE-LICENSE.txt). The habitat geometry and fallback image come from the earlier MarsOps console. The displayed hourly data are regenerated from the M20 simulations. No earlier mission telemetry is used.

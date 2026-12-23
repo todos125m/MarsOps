@@ -69,7 +69,7 @@ class Repeat:
 
 
 def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false_warning=False,
-             telemetry=None, telemetry_hours=24):
+             telemetry=None, telemetry_hours=24, observer=None):
     if type(telemetry_hours) is not int or telemetry_hours < 1:
         raise ValueError("telemetry_hours must be a positive integer")
     if telemetry is not None and (sc.lead or false_warning or (repeat and repeat.warning)):
@@ -238,6 +238,13 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
         food_gap += max(0.0, -food)
         food = max(0.0, food)
         co2_gap += 1 - (cap if sc.asset == "scrubber" else 1.0) * c / critical
+        if observer is not None:
+            # End-of-tick snapshots only. The controller never reads this stream.
+            audit = getattr(agent, "audit", {}) if begin <= h < end else {}
+            observer(hour=h, soc=soc, water=water, food=food, oxygen=oxygen,
+                     nuclear=nuclear, solar=pv, capacity=cap, crop=crop,
+                     shifted=shifted, shortage=critical-c, local=local,
+                     lead=audit.get("expected_lead"), recovery=g)
     return opening, dict(
         key=sc.key,
         days=sc.days,

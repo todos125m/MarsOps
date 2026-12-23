@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MarsOps • M20 Mission Control</title>
+<meta name="description" content="Explore nine complete simulated Mars habitat missions in 3D. Replay equipment failures, power shortages and lighting shifts.">
+<link rel="stylesheet" href="console/style.css">
+</head>
+<body>
+<header><div class="wrap row"><strong><i></i>MarsOps</strong><span class="badge">M20 / Simulation replay</span><a href="https://github.com/todos125m/MarsOps">GitHub ↗</a></div></header>
+<main class="wrap">
+<div class="row lead"><div><h1>Habitat control</h1><div id="key"></div></div>
+<div class="row filters"><label>Mission set<select id="scenario"><option>Extended monitoring</option><option>Lighting recovery</option><option>Single outage</option></select></label>
+<label>Duration<select id="days"><option>90 days</option><option>180 days</option><option>500 days</option></select></label></div></div>
+<div class="grid">
+<section id="scene" aria-label="Interactive habitat">
+<div id="view"><button id="minus" aria-label="Zoom out">−</button> <button id="home">Reset view</button> <button id="plus" aria-label="Zoom in">+</button></div>
+<span id="help">Drag to rotate · Scroll to zoom</span></section>
+<aside>
+<div class="row"><h2>Module capacity</h2><span id="phase"></span></div>
+<div id="modules"></div>
+<div id="detail"></div>
+</aside>
+</div>
+<section class="panel">
+<div class="row controls"><button id="play">▶ Play</button><button id="back" aria-label="Previous hour">−1 h</button><button id="step" aria-label="Next hour">+1 h</button>
+<select id="speed" aria-label="Hours per step"><option value="1">1 h / step</option><option value="6">6 h / step</option><option value="24">1 day / step</option></select>
+<b id="clock"></b></div>
+<input type="range" min="0" step="1" id="timeline" aria-label="Mission hour">
+<div id="markers" class="row"></div>
+</section>
+<div id="meters"></div>
+<p id="context"></p>
+<section class="study"><h2>M20 vs. M19 · All 3,600 missions</h2>
+<p>Each replay above is a selected example. The table covers the full experiment. A costly mission has at least one larger resource deficit than the M13 reference and no smaller deficit.</p>
+<div class="scroll"><table><thead><tr><th>Mission set</th><th>Missions</th><th>Costly · M19 → M20</th><th>Critical energy saved</th><th>Larger critical deficits</th></tr></thead><tbody id="results"></tbody></table></div>
+<p>The historical reduction depends on the assumption that delayed lighting provides equivalent service. The extended trial includes 48 hours of telemetry. M19 stopped processing readings after hour 24.</p>
+</section>
+<footer>Independent simulation study · Illustrative Three.js scene · Recorded hourly data, no live hardware
+<div class="row"><a href="https://github.com/todos125m/MarsOps/blob/main/evidence/adaptive20/report.md">Full report ↗</a><a href="https://github.com/todos125m/MarsOps/blob/main/docs/m20.md">Methods ↗</a><a href="console/THREE-LICENSE.txt">Three.js license</a></div></footer>
+<noscript>Enable JavaScript to view the mission replay.</noscript>
+</main>
+<script src="console/three.min.js"></script>
+<script src="console/base.js"></script>
+<script src="console/data.js"></script>
+<script src="console/app.js"></script>
+</body></html>

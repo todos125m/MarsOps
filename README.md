@@ -4,9 +4,17 @@
 
 Research release 0.20.0 · Python 3.14 · [MIT license](LICENSE)
 
-[Explore the results](evidence/adaptive20/report.md) · [Run the experiments](#quick-start) · [Controller design](docs/m20.md) · [Data sources](DATA_SOURCES.md)
+[**Launch the 3D mission console ↗**](https://todos125m.github.io/MarsOps/) · [Explore the results](evidence/adaptive20/report.md) · [Run the experiments](#quick-start) · [Controller design](docs/m20.md) · [Data sources](DATA_SOURCES.md)
 
 When a reactor comes back online, should a habitat recharge its batteries immediately or keep the farm lights on? MarsOps tests that decision by replaying identical failures under different control policies. It tracks unserved power, oxygen, water, food and carbon dioxide removal over missions lasting 90, 180 or 500 days.
+
+## Explore a mission in 3D
+
+[Open the English replay in your browser](https://todos125m.github.io/MarsOps/). Select a 90-, 180- or 500-day mission, drag to orbit the habitat and select a module to inspect its capacity. Jump to a fault, a repair or a lighting shift. The slider covers every simulated hour.
+
+The nine replays are deliberately selected examples. For each duration the exporter selects the largest critical energy saving in extended monitoring, the most shifted lighting in the replay cohort and the largest critical shortfall among new missions without a repeat fault. The comparison table uses all 3,600 missions. The three-dimensional habitat is illustrative. Recorded end-of-hour values come from M20, with a static view when WebGL is unavailable.
+
+To rebuild the console data, run `python -m scripts.replay20` from the repository root and open `docs/index.html`. The exporter checks simulated results against the published M20 records before writing the frames. The website uses local assets and requires no simulation server.
 
 ## What changed in M20
 

@@ -1,0 +1,44 @@
+*{box-sizing:border-box}
+:root{color-scheme:dark;--line:#29394a;--green:#73e0c0;--orange:#ffae80;--muted:#abc0d1}
+body{margin:0;background:#0a121c;color:#eff5fa;font:15px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{width:min(1190px,94%);margin:auto}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{border-bottom:1px solid var(--line);background:#0e1925}
+header .row{height:65px}
+strong{font-size:23px;letter-spacing:-.7px}
+i{display:inline-block;border-radius:50%;width:23px;height:23px;background:repeating-linear-gradient(-20deg,#eb805b,#e88058 5px,#ffb884 6px,#ae5037 10px);vertical-align:middle;margin-right:9px}
+a{color:var(--green);text-decoration:none}a:hover{text-decoration:underline}
+header a,.filters,#clock,#phase{margin-left:auto}
+h2,.badge,label,small{font:600 11px/1.5 ui-monospace,monospace;letter-spacing:1.2px;text-transform:uppercase;color:var(--muted)}
+.badge{border-left:1px solid #4b5862;padding-left:14px;margin-left:6px}
+h1,h2{margin:0}h1{font-size:clamp(28px,3vw,38px);letter-spacing:-1.4px;line-height:1.2}
+.lead{margin:22px 0}#key{font:13px monospace;color:var(--muted);margin-top:6px}
+button,select{background:#192939;color:#f2f7fa;border:1px solid #3b5061;border-radius:8px;cursor:pointer;font:500 14px system-ui;padding:8px 12px}
+select{display:block}label select{margin-top:4px}
+button:hover,select:hover,button:focus-visible{border-color:var(--orange)}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 312px;gap:14px}
+aside,.panel,.study,article{padding:18px;background:#111e2b;border:1px solid var(--line);border-radius:14px}
+#scene{position:relative;overflow:hidden;min-height:396px;border-radius:14px;background:#7c402b center/cover no-repeat}
+canvas{position:absolute;inset:0;touch-action:none;cursor:grab;display:block}
+.pin,#help,#view button{background:#0d1825e8;color:#fff;font-size:12px}
+.pin{position:absolute;transform:translate(-50%,-100%);border-color:#fff4;padding:5px 9px;white-space:nowrap}
+.pin:before,.module:before{content:"";display:inline-block;background:var(--green);border-radius:50%;width:7px;height:7px;margin-right:7px}
+.pin.bad{background:#621f10}.bad:before{background:#ff855f}
+#view,#help{position:absolute;bottom:12px;z-index:2}#view{left:12px}#help{right:12px;padding:6px 10px;border-radius:7px}
+#phase{color:var(--orange);font-size:13px}
+#modules{margin:14px 0;display:grid;gap:5px}
+.module{display:flex;align-items:center;padding:9px 10px;background:#142535;border-color:transparent}
+.module b{margin-left:auto;color:var(--green)}.module.bad b{color:var(--orange)}
+[aria-pressed=true]{border-color:var(--orange);background:#342923}
+#detail{font-size:14px;color:var(--muted)}#detail b{display:block;color:white}
+.panel{margin-top:14px}#play{background:var(--orange);color:#281812;border:0;font-weight:bold;min-width:90px}
+#clock{font:600 16px monospace}#timeline{width:100%;accent-color:var(--orange);margin:16px 0;cursor:pointer}
+#markers button{font-size:13px;padding:6px 10px}#markers{gap:6px}
+#meters{margin:14px 0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+article{padding:12px 15px}article b{display:block;font-size:21px}
+p,footer{color:var(--muted);font-size:14px}
+.study{margin:24px 0}.scroll{overflow:auto}table{border-collapse:collapse;width:100%;white-space:nowrap}
+td,th{text-align:right;border-bottom:1px solid var(--line);padding:10px}
+td:first-child,th:first-child{text-align:left}th{color:var(--green);font-size:13px}footer{padding-bottom:36px}footer div{margin-top:10px}
+@media(max-width:850px){.grid{grid-template-columns:1fr}#modules{grid-template-columns:1fr 1fr}#meters{grid-template-columns:1fr 1fr}.filters{margin-left:0}#scene{min-height:340px}}
+@media(max-width:560px){#help{top:8px;bottom:auto;font-size:10px}.pin{font-size:10px;padding:4px}.badge{font-size:9px;margin:0;padding-left:7px}header .row,.controls{gap:6px}.filters select,button,select{font-size:12px;padding:8px}.module{font-size:12px;padding:8px 5px}#clock{width:100%;margin-top:6px}aside,.panel{padding:12px}article b{font-size:17px}article{padding:10px}small{letter-spacing:.5px}}
