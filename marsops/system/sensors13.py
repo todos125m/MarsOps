@@ -4,12 +4,14 @@ from random import Random
 MODES = ('mixed', 'healthy', 'abrupt', 'shift')
 
 
-def generate(key: str, mode='mixed') -> tuple[list[tuple[float, float, float]], int | None]:
-    """Return 24 hourly residual triples plus the first failed hour, if any.
+def generate(key: str, mode='mixed', *, hours=24) -> tuple[list[tuple[float, float, float]], int | None]:
+    """Return hourly residual triples (24 by default) plus the first failed hour, if any.
 
     The sample at failure is contemporaneous and must never be credited as a
     forecast. Use only samples strictly preceding that hour when scoring lead.
     """
+    if type(hours) is not int or hours < 1:
+        raise ValueError("hours must be a positive integer")
     if not isinstance(key, str) or mode not in MODES:
         raise ValueError('expected string key and valid telemetry mode')
     # Keep the physical trajectory invariant under changes to measurement noise.
@@ -20,7 +22,7 @@ def generate(key: str, mode='mixed') -> tuple[list[tuple[float, float, float]], 
     remaining = 0
     flare = 0.0
     rows = []
-    for hour in range(24):
+    for hour in range(hours):
         if onset is None:
             if mode in ('mixed', 'shift'):
                 if not rate and plant.random() < .034:

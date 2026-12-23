@@ -31,8 +31,9 @@ class Scenario:
     food: float
 
 
-def scenario(days, index, dev=False):
-    key = f"{'dev' if dev else 'test'}-{days}-{index:03}"
+def scenario(days, index, dev=False, *, namespace=None):
+    prefix = namespace if namespace is not None else ("dev" if dev else "test")
+    key = f"{prefix}-{days}-{index:03}"
     rng = random.Random(key)
     start = rng.randint(96, days * 24 - 156)
     # different outage shapes and secondary faults across horizon-specific seeds
@@ -67,7 +68,10 @@ class Repeat:
             raise ValueError("invalid repeat")
 
 
-def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false_warning=False, telemetry=None):
+def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false_warning=False,
+             telemetry=None, telemetry_hours=24):
+    if type(telemetry_hours) is not int or telemetry_hours < 1:
+        raise ValueError("telemetry_hours must be a positive integer")
     if telemetry is not None and (sc.lead or false_warning or (repeat and repeat.warning)):
         raise ValueError("telemetry experiments require zero scheduled warnings")
     if controller is not None:
@@ -78,6 +82,7 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
         agent = Controller(memory)
     else:
         agent = Agent()
+    scheduler = getattr(agent, "lighting", None)
     water, food = sc.water, sc.food
     oxygen, soc = 17.28, 192.0
     lost = unmet = water_gap = food_gap = oxygen_gap = co2_gap = 0.0
@@ -88,8 +93,8 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
     begin = sc.start - sc.lead - 26
     second = sc.start + sc.duration + repeat.gap if repeat else None
     stop = second + repeat.duration if repeat else sc.start + sc.duration
-    end = stop + 48
-    trace_end = max(stop, sc.start + sc.duration + 24) if telemetry is not None else stop
+    trace_end = max(stop, sc.start + sc.duration + telemetry_hours) if telemetry is not None else stop
+    end = max(stop + 48, trace_end)
     if repeat and false_warning:
         raise ValueError("choose one follow-up")
     if repeat and end > sc.days * 24:
@@ -146,7 +151,7 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
                     health["nuclear"] = (5 - (t-sc.duration)) / 5
                 elif -sc.lead <= t < 0:
                     health["nuclear"] = -t / sc.lead
-                if telemetry is not None and 0 <= t-sc.duration < 24 and (not repeat or h < second):
+                if telemetry is not None and 0 <= t-sc.duration < telemetry_hours and (not repeat or h < second):
                     agent.feed(telemetry[t-sc.duration])
                 choice = agent.decide(state, health)
                 veto += agent.audit["veto"]
@@ -158,6 +163,13 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
             f, i, r = u.farm_frac, u.isru_frac, u.recovery_frac
         available = nuclear + pv
         need = critical + rq * r + farm * f + iq * i
+        shifted = 0.
+        if scheduler is not None and h >= begin:
+            # Only energy left after normal service and maximum possible charging.
+            charge = min(30., max(0., (240.-soc*.9999)/.95))
+            spill = max(0., available-need-charge)
+            shifted = scheduler.serve(h,spill if not fault and f==1 else 0.)
+            need += shifted
         soc *= 0.9999
         if available >= need:
             soc = min(240.0, soc + 0.95 * min(30.0, available - need))
@@ -170,7 +182,9 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
         g = min(available, rq * r)
         available -= g
         local = min(available, iq * i)
-        crop = min(available - local, farm * f)
+        crop = min(available - local, farm * f + shifted)
+        if scheduler is not None and begin <= h < end and h % 24 < 20:
+            scheduler.defer(h,max(0.,farm-crop))
         if trace is not None and sc.start <= h < trace_end:
             trace.append(
                 dict(
@@ -203,7 +217,7 @@ def simulate(sc, memory=None, *, controller=None, trace=None, repeat=None, false
         unmet += critical - c
         lost += farm + iq - crop - local
         # Simplified resource ledger. All quantities kg per Earth hour.
-        lit = crop / 8.5 if h % 24 < 20 else 0.0
+        lit = crop / 8.5 if h % 24 < 20 else shifted / 8.5
         process = g / rq
         recycle = process * (cap if sc.asset == "recycler" else 1.0)
         draw = min(1.1, water)

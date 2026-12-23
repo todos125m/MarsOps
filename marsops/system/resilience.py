@@ -29,6 +29,9 @@ def _onset(row):
 
 
 class Resilient(Trusted):
+    def _monitoring(self, state):
+        return self.restored is not None and state.hour-self.restored < 24
+
     """Same dispatch and repair estimator as Trusted, with observable gates."""
     def __init__(self, base, archive, run=None, *, enabled=False):
         super().__init__(base, archive, run, enabled=enabled)
@@ -90,7 +93,7 @@ class Resilient(Trusted):
 
         # No simulator schedule or repair end times. A warning must be visible
         # while the reactor is still delivering full power.
-        if (self.restored is None or state.hour - self.restored >= 24
+        if (not self._monitoring(state)
                 or not self._warning(health) or state.food < 200
                 or state.farm <= 0 or not choice.reason.startswith('pass:')):
             return choice

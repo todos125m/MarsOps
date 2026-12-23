@@ -31,7 +31,7 @@ class Predictive(AdvisoryDust):
             raise ValueError('clock')
         reading,self.sensor = self.sensor,None
         probability,self.alert = None,False
-        in_window = self.elapsed or (self.restored is not None and state.hour-self.restored<24)
+        in_window = self.elapsed or self._monitoring(state)
         if reading is None or state.nuclear < 19.99 or not in_window:
             self.predictor13 = None
         else:

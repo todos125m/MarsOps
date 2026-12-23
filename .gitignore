@@ -55,3 +55,6 @@ Thumbs.db
 
 !/evidence/adaptive19/
 /evidence/adaptive19/*.txt
+
+!/evidence/adaptive20/
+/evidence/adaptive20/*.txt

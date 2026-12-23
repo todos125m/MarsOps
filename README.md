@@ -1,4 +1,12 @@
-# MarsOps 0.19.0 | Adaptive risk calibration
+# MarsOps 0.20.0 | Research release
+
+[Controller design and reproduction](docs/m20.md) · [Simulation results](evidence/adaptive20/report.md) · [Mission-level CSV](evidence/adaptive20/cases.csv)
+
+M20 monitors available post-repair telemetry without a terminal exposure tick. It also schedules delayed farm lighting when generation would otherwise spill. On 2,400 archived missions the costly count fell from 95 to 78. None of the 3,600 paired missions had a larger critical deficit than open-ended M19.
+
+The historical reduction depends on the assumption that delayed lighting provides equivalent service. Disabling rescheduling leaves all 95 cases. On 600 unseen missions the count fell from 26 to 25. On 600 extended stress missions it stayed at 21 while critical shortfall fell by 53.79 kWh. This is a simulation study with synthetic failure streams and separate physical calibration experiments. The results do not establish operational safety.
+
+## MarsOps 0.19.0 | Adaptive risk calibration
 
 [Controller and reproduction](docs/m19.md) · [Paired results](evidence/adaptive19/report.md) · [Mission-level CSV](evidence/adaptive19/cases.csv)
 
