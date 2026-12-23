@@ -1,6 +1,6 @@
 # Data sources and notices
 
-These notices cover the archived measurements and derived data. The original Python source has no license grant in this snapshot. Dataset terms do not authorize reuse of unrelated software.
+These notices cover the archived measurements and derived data. The [MIT License](LICENSE) covers original MarsOps code and documentation. It does not relicense third-party data or external software. The dataset-specific terms below continue to apply.
 
 ## Lithium-ion discharge
 
@@ -23,7 +23,7 @@ NASA Planetary Data System, Atmospheres Node. *Viking Lander 1 and 2 binned pres
 
 The M17 weather analysis selects valid Viking 2 records, converts temperature to Celsius and pressure to pascals, then fits a site-specific climatology and computes held-out errors. The derived model and scores are MarsOps outputs.
 
-For the two PDS holdings see the [PDS Geosciences Node data-use guidance](https://pds-geosciences.wustl.edu/faq.html). Retain the archive credits and distinguish MarsOps processing from the original measurements. No NASA affiliation or endorsement is claimed.
+The PDS Geosciences Node describes PDS archive datasets as public domain. For the two PDS holdings see the [PDS Geosciences Node data-use guidance](https://pds-geosciences.wustl.edu/faq.html). Retain the archive credits and distinguish MarsOps processing from the original measurements. No NASA affiliation or endorsement is claimed.
 
 ## Optional simulation context
 

@@ -1,65 +1,87 @@
-# MarsOps 0.20.0 | Research release
+# MarsOps
 
-[Controller design and reproduction](docs/m20.md) · [Simulation results](evidence/adaptive20/report.md) · [Mission-level CSV](evidence/adaptive20/cases.csv)
+**Power management for a simulated six-person Mars habitat**
 
-M20 monitors available post-repair telemetry without a terminal exposure tick. It also schedules delayed farm lighting when generation would otherwise spill. On 2,400 archived missions the costly count fell from 95 to 78. None of the 3,600 paired missions had a larger critical deficit than open-ended M19.
+Research release 0.20.0 · Python 3.14 · [MIT license](LICENSE)
 
-The historical reduction depends on the assumption that delayed lighting provides equivalent service. Disabling rescheduling leaves all 95 cases. On 600 unseen missions the count fell from 26 to 25. On 600 extended stress missions it stayed at 21 while critical shortfall fell by 53.79 kWh. This is a simulation study with synthetic failure streams and separate physical calibration experiments. The results do not establish operational safety.
+[Explore the results](evidence/adaptive20/report.md) · [Run the experiments](#quick-start) · [Controller design](docs/m20.md) · [Data sources](DATA_SOURCES.md)
 
-## MarsOps 0.19.0 | Adaptive risk calibration
+When a reactor comes back online, should a habitat recharge its batteries immediately or keep the farm lights on? MarsOps tests that decision by replaying identical failures under different control policies. It tracks unserved power, oxygen, water, food and carbon dioxide removal over missions lasting 90, 180 or 500 days.
 
-[Controller and reproduction](docs/m19.md) · [Paired results](evidence/adaptive19/report.md) · [Mission-level CSV](evidence/adaptive19/cases.csv)
+## What changed in M20
 
-Both M19 configurations resolved all 20 historical critical regressions and the 10 additional regressions on 600 independent missions. Critical energy shortfall fell by 105.60 kWh across 2,400 simulations compared with M18. Neither configuration increased critical shortfall in any tested pair.
+M20 estimates when another failure might occur and can move missed farm lighting to hours with surplus generation. Across **3,600 paired simulations**, no mission had a larger critical energy shortfall than under the open-ended M19 controller.
 
-The costly count depends on the exposure assumption. With the known simulator window, it fell from 75 to 72 on historical missions and from 16 to 12 on independent missions. With the default open-ended risk assumption, the counts were 81 and 14. The bounded configuration increased flexible shortfall by 335.83 kWh overall. Operational use remains unvalidated.
+| Mission set | Missions | Costly under M19 | Costly under M20 | Critical energy saved |
+|---|---:|---:|---:|---:|
+| Historical replay | 2,400 | 95 | 78 | 0.00 kWh |
+| New scenarios | 600 | 26 | 25 | 0.00 kWh |
+| Extended monitoring | 600 | 21 | 21 | 53.79 kWh |
 
-## MarsOps 0.18.0 | Physics-informed reserve planning
+**Why the distinction matters.** The 17.9% reduction in historical costly missions came from rescheduling lighting. With that feature disabled, all 95 cases remained. Only one costly case disappeared on the new standard scenarios. During extended monitoring, nine missions saw smaller critical shortages. The older controller stopped processing sensor data after 24 hours, so this comparison also measures the benefit of longer monitoring.
 
-[Controller and reproduction](docs/m18.md) · [Paired report](evidence/integration18/report.md) · [Results by mission](evidence/integration18/cases.csv)
+A mission counts as *costly* when at least one of six resource deficits increases relative to the fixed M13 reference and none decreases. The term describes resource losses, not money. Zero increases in critical shortfall still allows shortages in both policies.
 
-The optional M18 controller reduced simulated critical shortfall by 98.75 kWh across 1,800 missions. On the 600 new missions, costly cases rose from 28 to 30. The advisory default remains unchanged.
+[Full comparison and confidence intervals](evidence/adaptive20/report.md) · [Mission-level CSV](evidence/adaptive20/cases.csv) · [Machine-readable summary](evidence/adaptive20/summary.json)
 
-## M17 measurement checks
+## Quick start
 
-MarsOps studies how a simulated six-person Mars habitat might allocate limited power during equipment failures. M17 asks a narrower question. How closely do individual models match archived measurements?
-
-This repository contains the Python source and a reproducible subset of experiments. The inputs include discharge tests on individual LG M50 cells, atmospheric opacity measured by the Opportunity rover and binned weather records from the Viking landers. The experiments use different instruments, locations and units. Their errors should be interpreted separately.
-
-## Reproduce locally
-
-Run these commands from the repository root with Python 3.11 or newer. The battery, dust and weather experiments use the standard library and the checked-in data. No network connection, API key or Java installation is needed for these three checks.
+Use Python 3.14 from the repository root. The published experiments use the standard library and bundled data. Once cloned, the commands below run offline without Java, API keys or additional packages.
 
 ```sh
-python -m unittest discover -s tests -p "test_*17.py" -v
-python -m scripts.battery17
-python -m scripts.dust17
-python -m scripts.weather17
+git clone https://github.com/todos125m/MarsOps.git
+cd MarsOps
+python -m unittest discover -s tests
+python -m scripts.report20
 ```
 
-The scripts verify the input hashes and regenerate their own result files in [evidence/physics17](evidence/physics17/). Use a disposable copy to retain the exact delivered output bytes. The dust script also supports an optional `--fetch` flag to retrieve the archive product again. A local run does not need this flag.
+The test suite checks the models, dispatch rules and reports. The last command rebuilds the [M20 report](evidence/adaptive20/report.md) from stored mission outputs.
 
-## What the checks show
+### Rerun the simulation
 
-| Experiment | Held-out observations | Reference MAE | Model MAE |
-|---|---|---:|---:|
-| [Battery discharge](evidence/physics17/battery/summary.json) | Cell 04 at four currents | 0.50883 Wh, training mean | 0.08937 Wh |
-| [Dust opacity](evidence/physics17/dust/results.json) | 923 observed sols, 4001–5106 | 0.04251, last observed value | 0.04122 |
-| [Viking 2 air temperature](evidence/physics17/weather/summary.json) | 7,510 bins across 353 sols | 21.8425 °C, M16 | 4.47295 °C |
-| [Viking 2 pressure](evidence/physics17/weather/summary.json) | 4,127 bins across 348 sols | 203.454 Pa, M16 | 17.959 Pa |
+```sh
+python -m scripts.compare20
+python -m scripts.report20
+```
 
-MAE is the mean absolute error. Lower values indicate closer agreement within a row.
+The comparison uses seven worker processes and rewrites the campaign outputs in [evidence/adaptive20](evidence/adaptive20/). To refit the timing model first, run `python -m scripts.train20`. Use a separate checkout if you want to preserve the original files for comparison.
 
-**Battery.** The fit uses cells 02 and 03 at 0.5, 2.5, 5 and 7.5 A. Cell 04 was held out, but the currents were already represented in training. Four discharge endpoints from one cell cannot validate a full battery pack, temperature extremes, aging or repeated charge cycles. [Method and limitations in Persian](docs/battery17.md).
+## How a decision is made
 
-**Dust.** The model blends the previous observation with a seasonal estimate. It uses sols through 3300 for training and sols 3301–4000 to choose the decay parameter. The held-out test is sequential. Once each observation is scored, it becomes available for the next prediction. The comparison with persistence measures the incremental benefit of this forecast when observations are available. [Method in Persian](docs/dust17.md) · [Paired observations and forecasts](evidence/physics17/dust/heldout.csv).
+```mermaid
+flowchart LR
+    S[Sensor readings] --> F[Failure timing]
+    F --> P[Robust MPC]
+    E[Stored energy and load forecasts] --> P
+    P --> G[Safety checks]
+    G --> D[Hourly dispatch]
+    D --> L[Surplus lighting]
+    D --> H[Habitat state]
+    L --> H
+    H --> E
+```
 
-**Weather.** The [Viking archive](evidence/physics17/weather/raw/) includes two landers. The experiment uses Viking 2 only, fitting a site-specific seasonal and daily climate model on sols 1–669 and evaluating it on sols 670–1050. Temperature and pressure have different availability. M16 is the previous generic model. On the smaller subset with data from the same time bin 669 sols earlier, M17 also improves on repeating the previous year. Temperature MAE falls from 4.92 to 4.41 °C and pressure MAE from 21.65 to 18.75 Pa. This comparison concerns one location and does not establish performance at other sites. [Method and limitations](docs/weather17.md).
+1. **Estimate failure timing.** The latest four sensor readings update the probability of a repeat failure and its likely onset over the next four hours. Monitoring continues as long as readings arrive.
+2. **Plan reserves.** Model predictive control (MPC) compares charging plans over 30 hours. It weighs expected losses and conditional value at risk (CVaR), which measures losses in the worst part of the forecast distribution.
+3. **Dispatch one hour.** The controller checks the proposed command against resource limits. The lighting scheduler can use energy left after ordinary demand and battery charging. Deferred work expires after 48 hours.
 
-## Scope and credits
+## Research record
 
-The [Python package](marsops/) retains broader simulation and controller code for context. Earlier campaign histories, generated dashboards, Java integration artifacts and release bundles are outside this snapshot. Legacy entry points can depend on those files or additional libraries. The supported reproduction path above covers the M17 measurement checks. The M18 campaign has its own reproduction instructions above.
+| Release | Research question | Evidence |
+|---|---|---|
+| [M20](docs/m20.md) | Can continuous monitoring and delayed lighting reduce losses? | [Timing model](docs/horizon20.md) · [Paired trials](evidence/adaptive20/report.md) |
+| [M19](docs/m19.md) | How does risk calibration affect charging decisions? | [Calibration](docs/calibration19.md) · [Exposure sensitivity](evidence/adaptive19/report.md) |
+| [M18](docs/m18.md) | How do physical estimates change reserve planning? | [Planning assumptions](docs/physics18.md) · [Controller comparison](evidence/integration18/report.md) |
+| M17 | How closely do individual models match measurements? | [Viking 2](evidence/physics17/weather/summary.json) · [Opportunity](evidence/physics17/dust/results.json) · [LG M50](evidence/physics17/battery/summary.json) |
 
-See [data sources and notices](DATA_SOURCES.md) for author credits, archive identifiers, licenses and processing notes. The [LG M50 dataset](https://doi.org/10.5281/zenodo.4032561) is shared under CC BY 4.0. The [MER opacity archive](https://doi.org/10.17189/1518992) and [Viking observations](https://pds-atmospheres.nmsu.edu/PDS/data/vl_1001/data/vl_tbin.lbl) are credited to their respective data providers.
+The original M17 methods notes are in Persian. The [English data guide](DATA_SOURCES.md) explains their inputs, processing and attribution.
 
-This independent research prototype has no NASA endorsement. Component-level comparisons do not demonstrate operational safety, crew survival or improved controller performance. No software license has been assigned in this snapshot.
+## Scope and limitations
+
+The campaign uses synthetic failures and simplified resource balances. Weather and dust measurements come from different Martian sites. Battery measurements come from individual cells tested on Earth. The simulator assumes delayed lighting delivers equivalent service. That assumption needs crop experiments. These results cannot establish flight readiness or crew safety.
+
+This repository includes Python client code for an optional BioSim integration. The Java engine and historical development environment are separate from the reproducible experiments above. MarsOps is an independent project with no NASA affiliation or endorsement.
+
+## License and attribution
+
+The original MarsOps software and accompanying documentation are distributed under the [MIT License](LICENSE). Third-party materials retain their own terms. The LG M50 measurements are shared under [CC BY 4.0](evidence/physics17/battery/LICENSE.md). See [Data sources and notices](DATA_SOURCES.md) for the NASA Planetary Data System archives, attribution details and BioSim references.
