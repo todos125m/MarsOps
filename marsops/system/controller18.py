@@ -33,6 +33,9 @@ class PhysicsMPC(RobustMPC):
         p = self.audit["failure_probability"]
         if not self.previous_alert and p < .95:
             return 0.
+        return self._physics_request(state, choice, score)
+
+    def _physics_request(self, state, choice, score):
         self.world._project(30)
         hour = self.clock_offset + state.hour
         sites = ("VL2", "Opportunity") if self.calibrated else ("generic",)

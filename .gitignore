@@ -52,3 +52,6 @@ Thumbs.db
 !/evidence/m13/model.json
 !/evidence/integration18/
 /evidence/integration18/*.txt
+
+!/evidence/adaptive19/
+/evidence/adaptive19/*.txt

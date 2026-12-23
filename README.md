@@ -1,4 +1,12 @@
-# MarsOps 0.18.0 | Physics-informed reserve planning
+# MarsOps 0.19.0 | Adaptive risk calibration
+
+[Controller and reproduction](docs/m19.md) · [Paired results](evidence/adaptive19/report.md) · [Mission-level CSV](evidence/adaptive19/cases.csv)
+
+Both M19 configurations resolved all 20 historical critical regressions and the 10 additional regressions on 600 independent missions. Critical energy shortfall fell by 105.60 kWh across 2,400 simulations compared with M18. Neither configuration increased critical shortfall in any tested pair.
+
+The costly count depends on the exposure assumption. With the known simulator window, it fell from 75 to 72 on historical missions and from 16 to 12 on independent missions. With the default open-ended risk assumption, the counts were 81 and 14. The bounded configuration increased flexible shortfall by 335.83 kWh overall. Operational use remains unvalidated.
+
+## MarsOps 0.18.0 | Physics-informed reserve planning
 
 [Controller and reproduction](docs/m18.md) · [Paired report](evidence/integration18/report.md) · [Results by mission](evidence/integration18/cases.csv)
 
