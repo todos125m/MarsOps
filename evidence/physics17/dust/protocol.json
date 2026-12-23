@@ -1,0 +1,16 @@
+{
+  "train_end": 3300,
+  "validation_end": 4000,
+  "half_lives": [
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128
+  ],
+  "primary": "MAE",
+  "unit": "observed sol",
+  "high_tau": 1.0
+}

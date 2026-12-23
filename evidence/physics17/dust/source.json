@@ -1,0 +1,17 @@
+{
+  "records": 8639,
+  "valid": 8639,
+  "sols": 4674,
+  "lid": "urn:nasa:pds:mer_pancam_derived_opacity:data:1tau880_5106_20181207a::1.0",
+  "doi": "10.17189/1518992",
+  "author": "M. Lemmon",
+  "file_sha256": {
+    "tab": "e26dc34e5d783784b5b8fc864b492f33928553ddf0fe2833984476a245f8e37b",
+    "xml": "43a158f951a82e2b250b3141166124d724b14d62be3c6f02cc73bbd7d50212c5"
+  },
+  "urls": [
+    "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-pancam-5-atmos-opacity-v1/merao_1xxx/data/1tau880_5106_20181207a.tab",
+    "https://pds-geosciences.wustl.edu/mer/mer1_mer2-m-pancam-5-atmos-opacity-v1/merao_1xxx/data/1tau880_5106_20181207a.xml"
+  ],
+  "rights": "https://pds-geosciences.wustl.edu/faq.html"
+}

@@ -1,0 +1,196 @@
+{
+  "source": "https://doi.org/10.5281/zenodo.4032561",
+  "license": "CC BY 4.0",
+  "sha256": {
+    "02": "650e7f9ac5217b4db158047e50b6b464100b13f4859002421114edebca629b35",
+    "03": "fcc13423786d6044f3ec41b1b278fb1d42ff55018666be743243f7c34b1b98cb",
+    "04": "e1cbb60e79911824d5559f12db8e8ecdd4781d077a45f5b1ecbcf103aa271d9e"
+  },
+  "training": [
+    {
+      "cell": "02",
+      "step": 7,
+      "current_a": 0.5,
+      "median_a": 0.500038,
+      "samples": 1213,
+      "start_temp_c": 26.8656,
+      "end_temp_c": 28.5335,
+      "cutoff_v": 2.5,
+      "measured_wh": 18.2762
+    },
+    {
+      "cell": "02",
+      "step": 12,
+      "current_a": 2.5,
+      "median_a": 2.50004,
+      "samples": 284,
+      "start_temp_c": 26.8489,
+      "end_temp_c": 34.4126,
+      "cutoff_v": 2.4999,
+      "measured_wh": 17.5527
+    },
+    {
+      "cell": "02",
+      "step": 17,
+      "current_a": 5.0,
+      "median_a": 5.00008,
+      "samples": 176,
+      "start_temp_c": 26.8489,
+      "end_temp_c": 43.5895,
+      "cutoff_v": 2.5,
+      "measured_wh": 17.0744
+    },
+    {
+      "cell": "02",
+      "step": 22,
+      "current_a": 7.5,
+      "median_a": 7.49996,
+      "samples": 146,
+      "start_temp_c": 26.8322,
+      "end_temp_c": 54.7436,
+      "cutoff_v": 2.4999,
+      "measured_wh": 16.6231
+    },
+    {
+      "cell": "03",
+      "step": 7,
+      "current_a": 0.5,
+      "median_a": 0.500038,
+      "samples": 1214,
+      "start_temp_c": 26.4046,
+      "end_temp_c": 27.9033,
+      "cutoff_v": 2.5,
+      "measured_wh": 18.2895
+    },
+    {
+      "cell": "03",
+      "step": 12,
+      "current_a": 2.5,
+      "median_a": 2.49989,
+      "samples": 284,
+      "start_temp_c": 26.4046,
+      "end_temp_c": 33.2194,
+      "cutoff_v": 2.5,
+      "measured_wh": 17.5672
+    },
+    {
+      "cell": "03",
+      "step": 17,
+      "current_a": 5.0,
+      "median_a": 5.00008,
+      "samples": 176,
+      "start_temp_c": 26.338,
+      "end_temp_c": 41.8621,
+      "cutoff_v": 2.5,
+      "measured_wh": 17.1211
+    },
+    {
+      "cell": "03",
+      "step": 22,
+      "current_a": 7.5,
+      "median_a": 7.49996,
+      "samples": 148,
+      "start_temp_c": 26.3547,
+      "end_temp_c": 52.2322,
+      "cutoff_v": 2.5,
+      "measured_wh": 16.7029
+    }
+  ],
+  "heldout": [
+    {
+      "cell": "04",
+      "step": 7,
+      "current_a": 0.5,
+      "median_a": 0.500038,
+      "samples": 1212,
+      "start_temp_c": 26.4372,
+      "end_temp_c": 28.4282,
+      "cutoff_v": 2.5,
+      "measured_wh": 18.2595,
+      "estimated_wh": {
+        "nominal": 17.1,
+        "train_mean": 17.4008875,
+        "rate": 18.158009706546277
+      },
+      "abs_error_wh": {
+        "nominal": 1.1594999999999978,
+        "train_mean": 0.8586124999999996,
+        "rate": 0.10149029345372185
+      }
+    },
+    {
+      "cell": "04",
+      "step": 12,
+      "current_a": 2.5,
+      "median_a": 2.50004,
+      "samples": 284,
+      "start_temp_c": 26.4205,
+      "end_temp_c": 35.1774,
+      "cutoff_v": 2.5,
+      "measured_wh": 17.5817,
+      "estimated_wh": {
+        "nominal": 17.1,
+        "train_mean": 17.4008875,
+        "rate": 17.709344695259595
+      },
+      "abs_error_wh": {
+        "nominal": 0.4817,
+        "train_mean": 0.18081250000000182,
+        "rate": 0.127644695259594
+      }
+    },
+    {
+      "cell": "04",
+      "step": 17,
+      "current_a": 5.0,
+      "median_a": 5.00008,
+      "samples": 177,
+      "start_temp_c": 26.4205,
+      "end_temp_c": 45.586,
+      "cutoff_v": 2.5,
+      "measured_wh": 17.1192,
+      "estimated_wh": {
+        "nominal": 17.1,
+        "train_mean": 17.4008875,
+        "rate": 17.148513431151244
+      },
+      "abs_error_wh": {
+        "nominal": 0.019199999999997885,
+        "train_mean": 0.2816875000000003,
+        "rate": 0.02931343115124463
+      }
+    },
+    {
+      "cell": "04",
+      "step": 22,
+      "current_a": 7.5,
+      "median_a": 7.49996,
+      "samples": 148,
+      "start_temp_c": 26.4372,
+      "end_temp_c": 58.1215,
+      "cutoff_v": 2.5,
+      "measured_wh": 16.6867,
+      "estimated_wh": {
+        "nominal": 17.1,
+        "train_mean": 17.4008875,
+        "rate": 16.58768216704289
+      },
+      "abs_error_wh": {
+        "nominal": 0.4133000000000031,
+        "train_mean": 0.7141875000000013,
+        "rate": 0.09901783295710942
+      }
+    }
+  ],
+  "model": {
+    "intercept_wh": 18.270175959367947,
+    "loss_wh_per_a": 0.22433250564334087,
+    "min_a": 0.5,
+    "max_a": 7.5
+  },
+  "mae_wh": {
+    "nominal": 0.5184249999999997,
+    "train_mean": 0.5088250000000007,
+    "rate": 0.08936656320541747
+  }
+}
